@@ -8,7 +8,7 @@ Application and delivery subprocess execution is not automatically included in t
 
 ## Runtime and cleanup evidence
 
-`docs/demo.txt` records actual local promotion and rollback results. Its all-`a` commit SHA is explicitly synthetic test metadata. Every smoke starts a separate process on an ephemeral loopback port and terminates/waits for that process. The demo's final record proves removal of its generated scratch release directory. Ordinary unit-test fixtures remain in ignored `.scratch/pytest` for inspection.
+`docs/demo.txt` records actual GitHub Actions promotion and rollback results with the published source SHA. The earlier local test used explicitly synthetic all-`a` metadata. Every smoke starts a separate process on an ephemeral loopback port and terminates/waits for that process. The demo's final record proves removal of its generated scratch release directory. Ordinary unit-test fixtures remain in ignored `.scratch/pytest` for inspection.
 
 The CI workflow must pass all three jobs on the exact published commit before the project is classified Implemented. A unit-test pass alone is not a verified CI/CD run. Artifact filenames include that exact SHA; stage and promotion compare the embedded commit to `GITHUB_SHA`.
 
@@ -22,4 +22,10 @@ No image/configuration scan applies because no container image or infrastructure
 - Measured in-process line coverage: **64.24% overall** (221/344 statements), **90.78%** for the delivery core. Subprocess HTTP and standalone CLI/demo execution is verified separately and not included in that percentage.
 - Tooling dependency audit: **0 known vulnerabilities** among 33 distributions with pip-audit 2.10.1. Production zipapp dependencies: standard library only.
 - Real local demo: baseline 1.0.0 → candidate 1.1.0 → rollback 1.0.0; every selected artifact returned expected HTTP metadata. Its generated release scratch directory was removed; process cleanup completed within deadlines.
-- Final exact-commit GitHub Actions publication verification: pending root release verification.
+- Exact-commit CI rehearsal: all three jobs passed in the source-bound run below; the batch checkpoint records the final release commit.
+
+## Observed three-job delivery — 2026-12-03
+
+[Run 47220919553](https://github.com/davidkairu1999/052-automated-ci-cd-pipeline/actions/runs/47220919553) passed for `58cac9efcc3bd9c485531ce08a7f3e815cea043b`. Build, isolated staging and promotion/rollback were separate successful jobs. The actual SHA was embedded in both immutable bundles and checked again after artifact download. Staging returned HTTP 200 with the expected version and commit; digest-confirmed promotion selected 1.0.0 then 1.1.0, and rollback restored the previously verified 1.0.0 artifact. The post-operation HTTP checks and scratch cleanup passed. The runner repeated all 28 tests and the audit reported zero known vulnerabilities in 33 tooling distributions.
+
+See [observed-evidence.json](observed-evidence.json) for source-bound results and [demo.txt](demo.txt) for actual output. Final publication SHA and matching workflow are recorded in the [batch checkpoint](https://github.com/davidkairu1999/project100-index/blob/main/docs/batch-051-060-releases.json). No production endpoint, public Python backend, signature, provenance service or canary gate is claimed.

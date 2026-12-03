@@ -2,7 +2,7 @@
 
 The laboratory packages a versioned standard-library HTTP sample as a reproducible zipapp, records a SHA-256 manifest and exact commit, verifies the artifact in a separate staging job, and performs digest-confirmed promotion and rollback in a third job. Controlled release state is confined to an owned scratch directory and protected by a file lock. HTTP smoke checks observe the selected release before and after rollback.
 
-See [verification.md](verification.md) for measured tests, coverage, dependency audit and publication status, and [demo.txt](demo.txt) for sanitized real operational output. The initial local demo uses an explicitly synthetic commit marker; final CI evidence must use the published commit's actual SHA.
+See [verification.md](verification.md) for measured tests, coverage, dependency audit and publication status, and [demo.txt](demo.txt) for sanitized real operational output. The recorded CI demonstration uses the exact published source SHA; all three artifact-transfer jobs passed. The final release SHA and matching workflow are anchored by the batch checkpoint.
 
 The baseline and candidate are deliberate versioned fixtures from the same source commit. This proves artifact delivery mechanics without claiming a historical release or production deployment. The standard-library server binds loopback, and no Python backend is hosted on GitHub Pages. Hashes detect corruption; trusted repository source and matching CI transport remain prerequisites for executing artifacts.
 

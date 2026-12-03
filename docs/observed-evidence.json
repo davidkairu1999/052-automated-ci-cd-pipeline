@@ -1,0 +1,167 @@
+{
+  "observed_source_sha": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+  "ci_url": "https://github.com/davidkairu1999/052-automated-ci-cd-pipeline/actions/runs/47220919553",
+  "jobs": {
+    "build": "success",
+    "stage": "success",
+    "promote-and-rollback": "success"
+  },
+  "tests": 28,
+  "coverage_percent": 64.24418604651163,
+  "tooling_audit": {
+    "distributions": 33,
+    "known_vulnerabilities": 0
+  },
+  "demo": {
+    "records": [
+      {
+        "result": {
+          "sha256": "20d483cc5168b098d30afd13b929c9d4689bdf7b70bc7ae3f7f9e708c669a410",
+          "version": "1.0.0"
+        },
+        "step": "promoted"
+      },
+      {
+        "result": {
+          "checks": {
+            "/health": {
+              "body": {
+                "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+                "status": "ok",
+                "version": "1.0.0"
+              },
+              "status": 200
+            },
+            "/hello?name=Delivery": {
+              "body": {
+                "message": "Hello, Delivery!",
+                "version": "1.0.0"
+              },
+              "status": 200
+            },
+            "/version": {
+              "body": {
+                "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+                "version": "1.0.0"
+              },
+              "status": 200
+            }
+          },
+          "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+          "result": "PASS",
+          "schema": 1,
+          "sha256": "20d483cc5168b098d30afd13b929c9d4689bdf7b70bc7ae3f7f9e708c669a410",
+          "version": "1.0.0"
+        },
+        "step": "active HTTP smoke"
+      },
+      {
+        "result": {
+          "sha256": "496be199749ff5791c31b61a92859ac67df6dc7061f83b7329aa640537680bdf",
+          "version": "1.1.0"
+        },
+        "step": "promoted"
+      },
+      {
+        "result": {
+          "checks": {
+            "/health": {
+              "body": {
+                "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+                "status": "ok",
+                "version": "1.1.0"
+              },
+              "status": 200
+            },
+            "/hello?name=Delivery": {
+              "body": {
+                "message": "Hello, Delivery!",
+                "version": "1.1.0"
+              },
+              "status": 200
+            },
+            "/version": {
+              "body": {
+                "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+                "version": "1.1.0"
+              },
+              "status": 200
+            }
+          },
+          "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+          "result": "PASS",
+          "schema": 1,
+          "sha256": "496be199749ff5791c31b61a92859ac67df6dc7061f83b7329aa640537680bdf",
+          "version": "1.1.0"
+        },
+        "step": "active HTTP smoke"
+      },
+      {
+        "result": {
+          "operation": "rollback",
+          "version": "1.0.0"
+        },
+        "step": "rollback"
+      },
+      {
+        "result": {
+          "checks": {
+            "/health": {
+              "body": {
+                "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+                "status": "ok",
+                "version": "1.0.0"
+              },
+              "status": 200
+            },
+            "/hello?name=Delivery": {
+              "body": {
+                "message": "Hello, Delivery!",
+                "version": "1.0.0"
+              },
+              "status": 200
+            },
+            "/version": {
+              "body": {
+                "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+                "version": "1.0.0"
+              },
+              "status": 200
+            }
+          },
+          "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+          "result": "PASS",
+          "schema": 1,
+          "sha256": "20d483cc5168b098d30afd13b929c9d4689bdf7b70bc7ae3f7f9e708c669a410",
+          "version": "1.0.0"
+        },
+        "step": "rollback HTTP smoke"
+      },
+      {
+        "result": {
+          "remaining": false
+        },
+        "step": "owned scratch cleanup"
+      }
+    ]
+  },
+  "release_status": {
+    "active": {
+      "artifact": "application.pyz",
+      "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+      "schema": 1,
+      "sha256": "20d483cc5168b098d30afd13b929c9d4689bdf7b70bc7ae3f7f9e708c669a410",
+      "size": 2463,
+      "version": "1.0.0"
+    },
+    "operation": "rollback",
+    "previous": {
+      "artifact": "application.pyz",
+      "commit": "58cac9efcc3bd9c485531ce08a7f3e815cea043b",
+      "schema": 1,
+      "sha256": "496be199749ff5791c31b61a92859ac67df6dc7061f83b7329aa640537680bdf",
+      "size": 2463,
+      "version": "1.1.0"
+    }
+  }
+}
