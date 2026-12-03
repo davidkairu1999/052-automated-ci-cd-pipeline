@@ -1,0 +1,12 @@
+.venv/
+.cache/
+.scratch/
+.bootstrap.log
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+evidence/
+.DS_Store

@@ -1,0 +1,104 @@
+name: Verified artifact delivery
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: p100-052-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --require-hashes -r requirements-dev.txt
+      - name: Quality gates including intentional failure tests
+        run: |
+          ruff check .
+          ruff format --check .
+          mkdir -p evidence
+          pytest --cov=delivery --cov=sample --cov-report=term-missing --cov-report=json:evidence/coverage.json --junitxml=evidence/unit-tests.xml
+      - name: Audit tooling dependencies (production package uses only stdlib)
+        run: pip-audit -r requirements-dev.txt --format json --output evidence/tooling-audit.json
+      - name: Build immutable baseline and candidate
+        run: |
+          python -m delivery build --bundle dist/baseline --version 1.0.0 --commit "$GITHUB_SHA"
+          python -m delivery build --bundle dist/candidate --version "$(cat VERSION)" --commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-bundles-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: quality-evidence-${{ github.sha }}
+          path: evidence/
+          retention-days: 30
+  stage:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-bundles-${{ github.sha }}
+          path: dist/
+      - name: Verify metadata and exercise real isolated staging HTTP
+        run: |
+          python -m delivery stage --bundle dist/baseline --version 1.0.0 --commit "$GITHUB_SHA" --attestation evidence/stage-1.0.0.json
+          python -m delivery stage --bundle dist/candidate --version "$(cat VERSION)" --commit "$GITHUB_SHA" --attestation evidence/stage-1.1.0.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: staging-evidence-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
+  promote-and-rollback:
+    needs: [build, stage]
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-bundles-${{ github.sha }}
+          path: dist/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: staging-evidence-${{ github.sha }}
+          path: evidence/
+      - name: Digest-confirmed local promotion and rollback
+        run: python -m delivery.demo --existing-bundles --commit "$GITHUB_SHA" | tee evidence/demo.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: delivery-evidence-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

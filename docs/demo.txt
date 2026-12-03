@@ -1,0 +1,13 @@
+Project 052 — actual local delivery demonstration, 2026-12-03
+Python 3.12.2 / macOS arm64. The all-a commit value is synthetic test metadata,
+not a published Git commit. Both versions are fixture builds of the same source.
+
+Command: .venv/bin/python -m delivery.demo --commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+{"result": {"sha256": "ae39b08b4e0837aa3a43d252bc1a874cb523b88426c82135a095cca54db9a3f8", "version": "1.0.0"}, "step": "promoted"}
+{"result": {"checks": {"/health": {"body": {"commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "status": "ok", "version": "1.0.0"}, "status": 200}, "/hello?name=Delivery": {"body": {"message": "Hello, Delivery!", "version": "1.0.0"}, "status": 200}, "/version": {"body": {"commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "version": "1.0.0"}, "status": 200}}, "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "result": "PASS", "schema": 1, "sha256": "ae39b08b4e0837aa3a43d252bc1a874cb523b88426c82135a095cca54db9a3f8", "version": "1.0.0"}, "step": "active HTTP smoke"}
+{"result": {"sha256": "b70ec2dd56fbd5b8003c546bb51acecd58de517ae3117a8fd5b6c28cbc51e1da", "version": "1.1.0"}, "step": "promoted"}
+{"result": {"checks": {"/health": {"body": {"commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "status": "ok", "version": "1.1.0"}, "status": 200}, "/hello?name=Delivery": {"body": {"message": "Hello, Delivery!", "version": "1.1.0"}, "status": 200}, "/version": {"body": {"commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "version": "1.1.0"}, "status": 200}}, "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "result": "PASS", "schema": 1, "sha256": "b70ec2dd56fbd5b8003c546bb51acecd58de517ae3117a8fd5b6c28cbc51e1da", "version": "1.1.0"}, "step": "active HTTP smoke"}
+{"result": {"operation": "rollback", "version": "1.0.0"}, "step": "rollback"}
+{"result": {"checks": {"/health": {"body": {"commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "status": "ok", "version": "1.0.0"}, "status": 200}, "/hello?name=Delivery": {"body": {"message": "Hello, Delivery!", "version": "1.0.0"}, "status": 200}, "/version": {"body": {"commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "version": "1.0.0"}, "status": 200}}, "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "result": "PASS", "schema": 1, "sha256": "ae39b08b4e0837aa3a43d252bc1a874cb523b88426c82135a095cca54db9a3f8", "version": "1.0.0"}, "step": "rollback HTTP smoke"}
+{"result": {"remaining": false}, "step": "owned scratch cleanup"}
